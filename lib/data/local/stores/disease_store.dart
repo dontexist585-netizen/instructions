@@ -1,9 +1,9 @@
 import 'package:instructions/data/local/models/disease.dart';
 
 class DiseaseStore {
-  DiseaseStore._();
+  const DiseaseStore._();
 
-  static const List<Disease> _diseases = [
+  static const List<Disease> diseases = [
     Disease(
       id: '1',
       name: 'Common Cold',
@@ -261,5 +261,4 @@ class DiseaseStore {
     ),
   ];
 
-  static List<Disease> get diseases => _diseases;
 }

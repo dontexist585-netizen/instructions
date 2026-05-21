@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:instructions/data/local/models/disease.dart';
 import 'package:instructions/screens/treatment_screen/treatment_screen.dart';
 
-import '../../widgets/build_point.dart';
+import 'build_point.dart';
 
 class DiseaseListTile extends StatelessWidget {
   final Disease disease;
@@ -28,22 +28,22 @@ class DiseaseListTile extends StatelessWidget {
           ),
           title: Text(
             disease.name,
-            style: TextStyle(fontSize: 18, fontWeight: .w800),
+            style: const TextStyle(fontSize: 18, fontWeight: .w800),
           ),
           childrenPadding: const EdgeInsets.all(16),
 
           children: [
             Row(
               children: [
-                Text(
+              const  Text(
                   "Symptoms",
-                  style: TextStyle(fontSize: 16, color: Colors.grey.shade900),
+                  style: TextStyle(fontSize: 16, color: Color(0xFF393939)),
                 ),
               ],
             ),
-            SizedBox(height: 20),
+           const SizedBox(height: 20),
             ...disease.symptoms.map((step) => BuildPoint(point: step,)),
-            SizedBox(height: 20),
+           const  SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
                 Navigator.of(context).push(

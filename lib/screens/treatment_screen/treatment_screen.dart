@@ -1,59 +1,69 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:instructions/data/local/models/disease.dart';
+import 'package:instructions/providers/important_disease_provider.dart';
+import 'package:instructions/screens/widgets/build_point.dart';
 
-import '../widgets/build_point.dart';
-
-class TreatmentScreen extends StatelessWidget {
+class TreatmentScreen extends ConsumerWidget {
   final Disease disease;
 
   const TreatmentScreen({super.key, required this.disease});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final diseases = ref.watch(importantDiseaseProvider);
+    final isImportant = diseases.any((test) => test.id == disease.id);
+
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.deepOrangeAccent,
+        title: Text(
+          disease.name,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: .w600,
+          ),
+        ),
         leading: IconButton(
           onPressed: () {
             Navigator.of(context).pop();
           },
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: Colors.white,
-            size: 28,
-          ),
+          icon: Icon(Icons.arrow_back, color: Colors.white),
         ),
-        title: Text(disease.name, style: const TextStyle(color: Colors.white)),
-        centerTitle: true,
-        backgroundColor: Colors.deepOrangeAccent,
+
+        actions: [
+          IconButton(
+            onPressed: () {
+              ref
+                  .read(importantDiseaseProvider.notifier)
+                  .toggleImportant(disease);
+            },
+            icon: isImportant
+                ? Icon(Icons.bookmark_added, color: Colors.blue)
+                : Icon(Icons.bookmark_add_outlined, color: Colors.grey),
+          ),
+        ],
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: SingleChildScrollView(
           child: Column(
+            crossAxisAlignment: .center,
             spacing: 15,
-            mainAxisAlignment: .center,
             children: [
               const Text(
-                "Treatment",
-                style: TextStyle(fontSize: 32, fontWeight: .w800),
+                "Treatment Methods",
+                style: TextStyle(fontWeight: .w800, fontSize: 24),
               ),
-              const Divider(
-                radius: BorderRadiusGeometry.all(Radius.circular(16)),
-                thickness: 4,
-              ),
+              const Divider(thickness: 4),
               ...disease.treatments.map((step) => BuildPoint(point: step)),
-              const Divider(
-                radius: BorderRadiusGeometry.all(Radius.circular(16)),
-                thickness: 4,
-              ),
+              const Divider(thickness: 4),
               const Text(
                 "Symptoms",
-                style: TextStyle(fontSize: 32, fontWeight: .w800),
+                style: TextStyle(fontWeight: .w800, fontSize: 24),
               ),
-              const Divider(
-                radius: BorderRadiusGeometry.all(Radius.circular(16)),
-                thickness: 4,
-              ),
+              const Divider(thickness: 4),
               ...disease.symptoms.map((step) => BuildPoint(point: step)),
             ],
           ),
